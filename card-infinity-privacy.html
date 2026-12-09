@@ -44,7 +44,7 @@ footer{margin-top:2.5rem;color:var(--muted);font-size:.9rem;text-align:center}
 <li>Hesap oluşturmanız gerekmez; e-posta, telefon numarası veya gerçek adınız istenmez.</li>
 <li>Oyuncu adınız, profil resminiz, altın/çip bakiyeleriniz, istatistikleriniz ve ayarlarınız <strong>cihazınızda</strong> saklanır; arkadaş modunda bazı bilgiler diğer oyuncularla paylaşılır ve bildirim e-postası gönderirseniz ilgili bilgiler geliştiriciye ulaşır (6. bölüm).</li>
 <li>Geliştiricinin kendi analiz veya çökme raporlama aracı (ör. Firebase) yoktur.</li>
-<li>Reklamlar Google AdMob ile gösterilir. Reklamları Google Play üzerinden kaldırabilirsiniz (ödüllü reklamlar isteğe bağlı olarak açık kalır).</li>
+<li>Reklamlar Google AdMob ile gösterilir. Geçiş (ara) reklamlarını Google Play üzerinden kaldırabilirsiniz; bu satın almadan sonra da reklam SDK'sı çalışmaya ve Google'ın açıkladığı reklam verilerini toplamaya devam eder, ödüllü reklamlar ise isteğe bağlı olarak açık kalır (3. bölüm).</li>
 <li>Uygulama içi satın almalar Google Play Faturalandırma ile yapılır. Kart bilgilerinizi geliştirici görmez.</li>
 <li>Arkadaşlarla Oyna, yalnızca aynı Wi-Fi ağında veya Bluetooth ile, cihazdan cihaza çalışır; internet sunucusu kullanılmaz.</li>
 <li>Arkadaşlarla Oyna'da serbest yazılı veya sesli sohbet yoktur. Oyuncuları engelleyebilir ve bildirebilirsiniz; bildirim kendi e-posta uygulamanızda hazırlanır ve yalnızca siz Gönder'e basarsanız geliştiriciye ulaşır (6. bölüm).</li>
@@ -65,12 +65,24 @@ footer{margin-top:2.5rem;color:var(--muted);font-size:.9rem;text-align:center}
 <p>Uygulama, Android bulut yedeklemesinden hariç tutulmuştur (<code>allowBackup=false</code>).</p>
 <h2>3. Reklamlar (Google AdMob)</h2>
 <p>Uygulama, Google'ın <strong>AdMob</strong> hizmetiyle ödüllü reklam ve geçiş (ara) reklamı gösterir; banner reklam yoktur. Arkadaşlarla Oyna modunda reklam gösterilmez. Geçiş reklamları kurulumdan sonraki ilk 3 gün gösterilmez.</p>
-<p>Reklam göstermek, reklam sıklığını sınırlamak, reklam performansını ölçmek ve sahteciliği önlemek için Google; <strong>reklam kimliği</strong> (Android reklam kimliği) ve IP adresi, cihaz modeli, işletim sistemi sürümü, dil gibi <strong>cihaz bilgileri</strong> ile reklam etkileşimlerini ve tanılama verilerini işleyebilir. Bu veriler Google tarafından Google'ın kendi gizlilik politikasına göre işlenir. Ayrıntı için:</p>
+<p>Uygulama, Google Mobile Ads SDK (AdMob) sürüm 25.5.0 kullanır. Google'ın bu SDK için yayınladığı resmi veri beyanına göre SDK, <strong>reklam, analiz ve sahteciliği önleme</strong> amaçlarıyla aşağıdaki verileri otomatik olarak toplar ve Google ile paylaşır:</p>
 <ul>
-<li>Google'ın iş ortağı sitelerinde ve uygulamalarında verileri nasıl kullandığı: https://policies.google.com/technologies/partner-sites</li>
-<li>Google Gizlilik Politikası: https://policies.google.com/privacy</li>
+<li><strong>IP adresi:</strong> cihazın IP adresi toplanır; bu adres cihazın genel (yaklaşık) konumunu tahmin etmek için kullanılabilir,</li>
+<li><strong>Kullanıcı ürün etkileşimleri:</strong> uygulama açılışı, dokunmalar ve video izlemeleri dahil etkileşim bilgileri,</li>
+<li><strong>Tanılama bilgileri:</strong> uygulamanın ve SDK'nın performansıyla ilgili bilgiler; <strong>kilitlenme günlükleri</strong>, uygulama açılış süresi, takılma oranı ve enerji kullanımı dahil,</li>
+<li><strong>Cihaz ve hesap kimlikleri:</strong> Android reklam kimliği, <strong>uygulama kümesi kimliği (app set ID)</strong> ve varsa cihazdaki oturum açılmış hesaplarla ilgili diğer kimlikler.</li>
 </ul>
-<p>Google AdMob, reklam göstermek ve sahteciliği önlemek için IP adresinden türetilen <strong>yaklaşık konumu</strong> toplayabilir. Uygulamanın kendisi GPS kullanmaz ve konumunuzu okumaz; bkz. Bölüm 6.</p>
+<p>Google Mobile Ads SDK'nın topladığı tüm kullanıcı verileri, Google'a aktarılırken <strong>TLS (Taşıma Katmanı Güvenliği)</strong> protokolüyle şifrelenir. Bu veriler Google tarafından Google'ın kendi gizlilik politikasına göre işlenir. Ayrıntı için:</p>
+<ul>
+<li>Google Mobile Ads SDK – Google Play veri beyanı: <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure">https://developers.google.com/admob/android/privacy/play-data-disclosure</a></li>
+<li>Google'ın iş ortağı sitelerinde ve uygulamalarında verileri nasıl kullandığı: <a href="https://policies.google.com/technologies/partner-sites">https://policies.google.com/technologies/partner-sites</a></li>
+<li>Google Gizlilik Politikası: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></li>
+</ul>
+<p>Uygulamanın kendisi GPS kullanmaz ve konumunuzu okumaz; bkz. Bölüm 6.</p>
+<h3>Kişiselleştirilmiş ve kişiselleştirilmemiş reklamlar</h3>
+<p>Gösterilen reklamlar, rıza tercihinize bağlı olarak kişiselleştirilmiş veya kişiselleştirilmemiş olabilir. Rıza tercihi, Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre gibi bölgelerde Google Kullanıcı Mesajlaşma Platformu (UMP) ile sorulur (bkz. Bölüm 4). Kişiselleştirilmiş reklamlar, Google'ın daha önce topladığı veya geçmiş verilere dayanarak seçilir. Kişiselleştirilmemiş reklamlar kullanıcının geçmiş davranışına dayanmaz; güncel konumdan çıkarılan kaba (ör. şehir düzeyinde) coğrafi hedefleme gibi bağlamsal bilgiler kullanır. Ancak kişiselleştirilmemiş reklamlar da reklam sıklığını sınırlama ve toplu reklam raporlaması için çerezleri veya mobil reklam kimliklerini kullanmaya devam eder.</p>
+<h3>"Reklamları Kaldır" satın alımından sonra</h3>
+<p><code>remove_ads</code> (Reklamları Kaldır) satın alındığında <strong>geçiş (ara) reklamları artık gösterilmez</strong>. Ancak bu satın alma Google Mobile Ads SDK'sını kapatmaz: SDK başlatılmaya devam eder ve yukarıda sayılan verileri (IP adresi, etkileşimler, tanılama ve kilitlenme bilgileri, reklam kimliği ve uygulama kümesi kimliği) toplamaya ve Google ile paylaşmaya devam eder. <strong>Ödüllü reklamlar</strong> Mağaza'daki "Reklam İzle" seçeneğiyle kullanılabilir kalır; yalnızca siz izlemeyi seçerseniz gösterilir.</p>
 <p>Uygulama, reklam içeriği derecesini "T" (genç) ile sınırlar ve çocuklara yönelik işlem için işaretlenmemiştir.</p>
 <h2>4. Reklam rızası (GDPR / UMP)</h2>
 <p>Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre gibi bölgelerde, reklam isteği yapılmadan önce Google <strong>Kullanıcı Mesajlaşma Platformu (UMP)</strong> ile rıza formu gösterilir. Tercihinizi istediğiniz zaman <strong>Ayarlar &gt; Gizlilik &gt; Gizlilik seçenekleri</strong> ile değiştirebilirsiniz. Rıza tercihi Google'ın UMP bileşeni tarafından cihazda saklanır.</p>
@@ -84,16 +96,17 @@ footer{margin-top:2.5rem;color:var(--muted);font-size:.9rem;text-align:center}
 </div>
 <h2>6. Arkadaşlarla Oyna (yerel çok oyunculu)</h2>
 <p>Arkadaşlarla Oyna, aynı yerel Wi-Fi ağındaki cihazlar arasında (TCP ve yerel ağ keşfi/mDNS) veya Bluetooth ile (klasik Bluetooth RFCOMM) doğrudan bağlantı kurar. <strong>İnternet sunucusu veya geliştirici sunucusu yoktur.</strong></p>
-<p>Bir odaya katıldığınızda veya oda kurduğunuzda, odadaki diğer oyuncuların cihazlarına şu bilgiler gönderilebilir:</p>
+<p>Yerel çok oyunculu oyunda, bir odaya katıldığınızda veya oda kurduğunuzda aşağıdaki bilgiler <strong>doğrudan cihazdan cihaza</strong>, yerel Wi-Fi ağı veya Bluetooth üzerinden, odadaki diğer oyuncuların cihazlarına gönderilebilir. Bu bilgiler <strong>geliştiricinin sunucularına gönderilmez</strong> (geliştiricinin sunucusu yoktur):</p>
 <ul>
 <li>oyuncu adınız,</li>
-<li>profil resminiz (galeri fotoğrafı veya hazır karakter); galeri fotoğrafı seçtiyseniz bu fotoğraf odadaki oyunculara gönderilir,</li>
+<li>isteğe bağlı profil resminiz (galeri fotoğrafı veya hazır karakter; ağ üzerinden 96×96 boyutunda gönderilir); galeri fotoğrafı seçtiyseniz bu fotoğraf odadaki oyunculara gönderilir,</li>
 <li>oyun istatistikleriniz (galibiyet/kaybetme sayıları),</li>
-<li>oyun hamleleriniz, bahis miktarınız ve bahse girebileceğiniz altın miktarı ile günlük bahis sınırlarınız,</li>
+<li>oyun hamleleriniz, bahis miktarınız ve bahse girebileceğiniz altın miktarı ile günlük bahis sınırlarınız (bahse girebileceğiniz altın ve günlük kalan bahis hakları),</li>
 <li>rastgele oyuncu kimliği (kurulum kimliği; cihaz kimliği, reklam kimliği veya telefon numarası değildir). Bahis sınırları, engelleme ve oda sahibinin odadan atma özelliği için kullanılır; Wi-Fi odası kurduğunuzda yerel ağ keşfi kaydıyla aynı ağdaki cihazlara da duyurulur,</li>
-<li>listeden seçtiğiniz hazır hızlı sohbet ifadeleri ve emojiler; ağ üzerinden yalnızca ifadenin numarası gönderilir ve metin her cihazda uygulamanın kendi listesinden gösterilir (serbest metin veya sesli sohbet yoktur).</li>
+<li>günlük bahis sınırları için, o gün aynı rakibe karşı galibiyet sınırına ulaştığınız rakiplerin kurulum kimlikleri ("bahis sınırı listesi"; Ayarlar'daki "Engellenen oyuncular" listeniz bu yolla gönderilmez),</li>
+<li>listeden seçtiğiniz hazır hızlı sohbet ifadeleri ve emojiler; ağ üzerinden yalnızca ifadenin numarası (hazır mesaj kimliği) gönderilir ve metin her cihazda uygulamanın kendi listesinden gösterilir (serbest metin veya sesli sohbet yoktur).</li>
 </ul>
-<p>Wi-Fi odası kurulduğunda, oda kuranın oyuncu adı ("Card Infinity – &lt;oyuncu adı&gt;" biçiminde) aynı ağdaki cihazlara yerel ağ keşfiyle duyurulur. Bu bağlantılar şifrelenmez; yalnızca yerel ağ veya Bluetooth menzilindeki cihazlar arasındadır. Veriler odadaki oyuncuların cihazlarında kalır ve geliştiriciye gönderilmez (siz bir bildirim e-postası göndermedikçe; aşağıya bakın).</p>
+<p>Wi-Fi odası kurulduğunda, odanın adı (oda kuranın oyuncu adı, "Card Infinity – &lt;oyuncu adı&gt;" biçiminde) ve <strong>oda kuranın kurulum kimliği</strong> aynı ağdaki cihazlara yerel ağ keşfiyle duyurulur. <strong>Bu bağlantılar ve yerel ağdaki duyurular şifrelenmez;</strong> yalnızca yerel ağ veya Bluetooth menzilindeki cihazlar arasındadır. Veriler odadaki oyuncuların cihazlarında kalır ve geliştiriciye gönderilmez (siz bir bildirim e-postası göndermedikçe; aşağıya bakın).</p>
 <h3>Ad filtresi</h3>
 <p>Oyuncu adları ve oda adları, uygunsuz kelimelere karşı <strong>tamamen cihazınızda çalışan</strong> bir filtreyle denetlenir. Uygunsuz bulunan kendi adınız kabul edilmez; diğer oyunculardan gelen uygunsuz adlar sizin cihazınızda "Oyuncu 1" gibi bir adla değiştirilir. Bu denetim için hiçbir veri cihazdan çıkmaz.</p>
 <h3>Engelleme, susturma ve odadan atma</h3>
@@ -108,6 +121,7 @@ footer{margin-top:2.5rem;color:var(--muted);font-size:.9rem;text-align:center}
 <li>e-postayı gönderdiğiniz kendi e-posta adresiniz (ve e-posta sağlayıcınızın e-postaya eklediği bilgiler).</li>
 </ul>
 <p><strong>Amaç:</strong> bildirimleri incelemek, moderasyon ve topluluk kuralları ile politikaların uygulanması. <strong>Saklama:</strong> bu bilgiler normal koşullarda en fazla 90 gün saklanır ve ardından silinir; devam eden bir inceleme veya yasal bir yükümlülük varsa gerekli olduğu sürece saklanabilir. Bildirmek bir oyuncuyu otomatik olarak engellemez; engellemek de bildirim gerektirmez.</p>
+<p><strong>Bildirim e-postalarındaki verilerin silinmesi:</strong> Gönderdiğiniz bir bildirim e-postasındaki verilerin (bildirilen oyuncu adı, kendi e-posta adresiniz, mesaj metni ve eklenen profil fotoğrafı) silinmesini, 90 günlük sürenin dolmasını beklemeden <a href="mailto:mlunasoftware@gmail.com">mlunasoftware@gmail.com</a> adresine yazarak talep edebilirsiniz. Devam eden bir inceleme veya yasal bir yükümlülük varsa ilgili veriler gerekli olduğu sürece saklanabilir.</p>
 <p>Bu özellik için Android sürümüne göre şu izinler istenebilir: yakındaki Wi-Fi cihazları, Bluetooth (bağlanma, tarama, duyurma) ve Android 11 ve öncesinde Bluetooth ile cihaz bulmak için konum izni. <strong>Konum izni konumunuzu belirlemek, reklam veya takip için kullanılmaz</strong>. Uygulamanın kendisi konum verisi okumaz veya saklamaz (Google AdMob'un IP adresinden türetilen yaklaşık konumu için bkz. Bölüm 3).</p>
 <h2>7. İzinler</h2>
 <div class="tablewrap"><table><thead><tr><th>İzin</th><th>Amaç</th></tr></thead><tbody><tr><td>İnternet, ağ durumu</td><td>AdMob reklamları, UMP rızası, Google Play satın almaları; yerel Wi-Fi bağlantısı</td></tr><tr><td>Wi-Fi durumu, Wi-Fi multicast</td><td>Yerel ağdaki odaları bulmak</td></tr><tr><td>Yakındaki Wi-Fi cihazları</td><td>Yerel Wi-Fi odaları (konum için kullanılmaz)</td></tr><tr><td>Bluetooth (bağlanma, tarama, duyurma)</td><td>Bluetooth odaları</td></tr><tr><td>Konum (yalnızca Android 11 ve öncesi)</td><td>Eski Android sürümlerinde Bluetooth cihazlarını bulmak için sistemin istediği izin; konum belirlenmez</td></tr><tr><td>Reklam kimliği, AdServices</td><td>AdMob reklamları</td></tr><tr><td>Google Play Faturalandırma</td><td>Uygulama içi satın almalar</td></tr><tr><td>Titreşim</td><td>Oyun içi titreşim geri bildirimi</td></tr></tbody></table></div>
@@ -122,13 +136,13 @@ footer{margin-top:2.5rem;color:var(--muted);font-size:.9rem;text-align:center}
 <ul>
 <li>Cihazdaki oyun verileri, uygulamayı kaldırana veya <strong>Ayarlar &gt; Uygulamalar &gt; Card Infinity &gt; Depolama &gt; Verileri temizle</strong> ile uygulama verilerini silene kadar cihazınızda kalır. Bu işlem tüm yerel verileri (ad, profil resmi, bakiyeler, ayarlar) siler. Uygulama içindeki "İstatistik Sıfırlama" seçeneği yalnızca istatistikleri siler.</li>
 <li>Engellenen oyuncular listesi cihazınızda kalır; Ayarlar &gt; Engellenen oyuncular bölümünden tek tek kaldırabilir veya uygulama verilerini silerek tamamen silebilirsiniz. Bildirim e-postaları normal koşullarda en fazla 90 gün saklanır ve ardından silinir; devam eden bir inceleme veya yasal bir yükümlülük varsa gerekli olduğu sürece saklanabilir.</li>
-<li>Google tarafından işlenen reklam ve satın alma verileri Google'ın saklama sürelerine tabidir. Satın alma geçmişiniz Google hesabınızda tutulur.</li>
+<li>Google tarafından işlenen reklam ve satın alma verileri Google'ın kendi politikalarına ve saklama sürelerine tabidir. Geliştirici bu verilere erişemez ve bunların silinmesini garanti edemez. Bu verileri Google'ın kendi araçlarıyla yönetebilirsiniz; örneğin cihazınızın ayarlarından reklam kimliğini sıfırlayabilir veya silebilir, Google hesabınızın gizlilik ve veri kontrollerini kullanabilirsiniz. Satın alma geçmişiniz Google hesabınızda tutulur.</li>
 </ul>
 <h2>10. Haklarınız (GDPR ve KVKK)</h2>
 <p>Avrupa Birliği Genel Veri Koruma Tüzüğü (GDPR) ve 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında; kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi talep etme, düzeltilmesini veya silinmesini isteme, işlemeye itiraz etme ve rızanızı geri çekme haklarına sahipsiniz.</p>
-<p>Geliştirici, oyunun yerel verilerini kendi sunucusunda tutmadığı için bu verileri siz cihazdan silebilirsiniz. Reklam tercihlerinizi Ayarlar &gt; Gizlilik seçenekleri veya cihazınızın reklam kimliği ayarlarından yönetebilirsiniz. Google'ın işlediği veriler için Google'ın gizlilik araçlarını kullanabilirsiniz. Talepleriniz için aşağıdaki iletişim adresine yazabilirsiniz. KVKK kapsamındaki şikâyetleriniz için Kişisel Verileri Koruma Kurumu'na başvurabilirsiniz.</p>
+<p>Geliştirici, oyunun yerel verilerini kendi sunucusunda tutmadığı için bu verileri siz cihazdan silebilirsiniz. Reklam tercihlerinizi Ayarlar &gt; Gizlilik seçenekleri veya cihazınızın reklam kimliği ayarlarından yönetebilirsiniz. Google'ın işlediği veriler için Google'ın gizlilik araçlarını (ör. reklam kimliği ayarları ve Google hesabı kontrolleri) kullanabilirsiniz; geliştirici Google'ın tuttuğu verilerin silinmesini garanti edemez. Gönderdiğiniz bildirim e-postalarındaki verilerin silinmesini <a href="mailto:mlunasoftware@gmail.com">mlunasoftware@gmail.com</a> adresinden talep edebilirsiniz. Talepleriniz için aşağıdaki iletişim adresine yazabilirsiniz. KVKK kapsamındaki şikâyetleriniz için Kişisel Verileri Koruma Kurumu'na başvurabilirsiniz.</p>
 <h2>11. Çocuklar</h2>
-<p>Card Infinity 13 yaş ve üzeri kullanıcılar için tasarlanmıştır ve çocuklara yönelik değildir. Uygulama bilerek çocuklardan kişisel veri toplamaz. Bir çocuğun bize kişisel veri gönderdiğini düşünüyorsanız bizimle iletişime geçin.</p>
+<p>Card Infinity, <strong>18 yaş ve üzeri</strong> kullanıcılar için tasarlanmıştır. Uygulama çocuklara veya 18 yaşından küçük kullanıcılara yönelik değildir; reklamlarda da çocuklara yönelik işlem için işaretlenmemiştir. Uygulama bilerek çocuklardan veya 18 yaşından küçük kullanıcılardan kişisel veri toplamaz. 18 yaşından küçük bir kullanıcının bize kişisel veri gönderdiğini düşünüyorsanız bizimle iletişime geçin.</p>
 <h2>12. Politika değişiklikleri</h2>
 <p>Bu politikayı zaman zaman güncelleyebiliriz. Güncel sürüm bu sayfada, yeni yürürlük tarihiyle yayınlanır.</p>
 <h2>13. İletişim</h2>
@@ -146,7 +160,7 @@ footer{margin-top:2.5rem;color:var(--muted);font-size:.9rem;text-align:center}
 <li>You do not need to create an account; no email address, phone number or real name is requested.</li>
 <li>Your player name, profile picture, gold/chip balances, statistics and settings are stored <strong>on your device</strong>; some information is shared with other players in Play with Friends, and relevant information reaches the developer if you send a report email (section 6).</li>
 <li>The developer uses no analytics or crash-reporting tool of its own (such as Firebase).</li>
-<li>Ads are shown through Google AdMob. You can remove ads with a Google Play purchase (rewarded ads remain available if you choose to watch them).</li>
+<li>Ads are shown through Google AdMob. You can remove interstitial ads with a Google Play purchase; after this purchase the ads SDK keeps running and keeps collecting the ad-related data described by Google, while rewarded ads remain available if you choose to watch them (section 3).</li>
 <li>In-app purchases are handled by Google Play Billing. The developer never sees your card details.</li>
 <li>Play with Friends (Arkadaşlarla Oyna) works device-to-device over the same Wi-Fi network or Bluetooth only; no internet server is used.</li>
 <li>Play with Friends has no free-text or voice chat. You can block and report players; a report is prepared in your own email app and reaches the developer only if you press Send (section 6).</li>
@@ -167,12 +181,24 @@ footer{margin-top:2.5rem;color:var(--muted);font-size:.9rem;text-align:center}
 <p>The app is excluded from Android cloud backup (<code>allowBackup=false</code>).</p>
 <h2>3. Advertising (Google AdMob)</h2>
 <p>The app shows rewarded and interstitial ads through Google <strong>AdMob</strong>; there are no banner ads. No ads are shown in Play with Friends. Interstitial ads are not shown during the first 3 days after installation.</p>
-<p>To serve ads, limit ad frequency, measure ad performance and prevent fraud, Google may process the <strong>advertising ID</strong> (Android advertising ID), <strong>device information</strong> such as IP address, device model, operating system version and language, and ad interactions and diagnostic data. Google processes this data under its own privacy policy. For details, see:</p>
+<p>The app uses the Google Mobile Ads SDK (AdMob) version 25.5.0. According to Google's official data disclosure for this SDK, the SDK automatically collects and shares with Google the following data for <strong>advertising, analytics and fraud prevention</strong> purposes:</p>
 <ul>
-<li>How Google uses information from sites or apps that use its services: https://policies.google.com/technologies/partner-sites</li>
-<li>Google Privacy Policy: https://policies.google.com/privacy</li>
+<li><strong>IP address:</strong> the device's IP address is collected; it may be used to estimate the general (approximate) location of the device,</li>
+<li><strong>User product interactions:</strong> interaction information, including app launches, taps and video views,</li>
+<li><strong>Diagnostic information:</strong> information related to the performance of the app and the SDK, including <strong>crash logs</strong>, app launch time, hang rate and energy usage,</li>
+<li><strong>Device and account identifiers:</strong> the Android advertising (ad) ID, the <strong>app set ID</strong> and, if applicable, other identifiers related to signed-in accounts on the device.</li>
 </ul>
-<p>Google AdMob may collect <strong>approximate location</strong> derived from your IP address to serve ads and prevent fraud. The app itself does not use GPS or read your location; see section 6.</p>
+<p>All user data collected by the Google Mobile Ads SDK is encrypted in transit to Google using the <strong>Transport Layer Security (TLS)</strong> protocol. Google processes this data under its own privacy policy. For details, see:</p>
+<ul>
+<li>Google Mobile Ads SDK – Google Play data disclosure: <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure">https://developers.google.com/admob/android/privacy/play-data-disclosure</a></li>
+<li>How Google uses information from sites or apps that use its services: <a href="https://policies.google.com/technologies/partner-sites">https://policies.google.com/technologies/partner-sites</a></li>
+<li>Google Privacy Policy: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></li>
+</ul>
+<p>The app itself does not use GPS or read your location; see section 6.</p>
+<h3>Personalized and non-personalized ads</h3>
+<p>Depending on your consent choice, the ads shown may be personalized or non-personalized. In regions such as the European Economic Area, the United Kingdom and Switzerland, your consent choice is requested through Google's User Messaging Platform (UMP) (see section 4). Personalized ads are selected based on previously collected or historical data. Non-personalized ads are not based on a user's past behavior; they use contextual information, including coarse geo-targeting (such as city-level) based on current location. However, non-personalized ads still use cookies or mobile ad identifiers for frequency capping and aggregated ad reporting.</p>
+<h3>After purchasing "Remove Ads"</h3>
+<p>When <code>remove_ads</code> (Remove Ads) is purchased, <strong>interstitial ads are no longer shown</strong>. This purchase does not turn off the Google Mobile Ads SDK, though: the SDK keeps being initialized and keeps collecting and sharing with Google the data listed above (IP address, interactions, diagnostics and crash logs, advertising ID and app set ID). <strong>Rewarded ads</strong> remain available through the "Watch Ad" option in the Store; they are shown only if you choose to watch them.</p>
 <p>The app limits ad content to rating "T" (Teen) and is not tagged for child-directed treatment.</p>
 <h2>4. Ad consent (GDPR / UMP)</h2>
 <p>In regions such as the European Economic Area, the United Kingdom and Switzerland, a consent form from Google's <strong>User Messaging Platform (UMP)</strong> is shown before any ad is requested. You can change your choice at any time under <strong>Settings &gt; Privacy &gt; Privacy options</strong>. Your consent choice is stored on the device by Google's UMP component.</p>
@@ -186,16 +212,17 @@ footer{margin-top:2.5rem;color:var(--muted);font-size:.9rem;text-align:center}
 </div>
 <h2>6. Play with Friends (local multiplayer)</h2>
 <p>Play with Friends connects devices directly over the same local Wi-Fi network (TCP and local network discovery/mDNS) or via Bluetooth (classic Bluetooth RFCOMM). <strong>There is no internet server and no developer server.</strong></p>
-<p>When you join or host a room, the following information may be sent to the devices of the other players in the room:</p>
+<p>In local multiplayer, when you join or host a room, the following information may be sent <strong>directly device-to-device</strong>, over the local Wi-Fi network or Bluetooth, to the devices of the other players in the room. This information is <strong>not sent to the developer's servers</strong> (the developer has no server):</p>
 <ul>
 <li>your player name,</li>
-<li>your profile picture (gallery photo or ready-made character); if you picked a gallery photo, that photo is sent to the players in the room,</li>
+<li>your optional profile picture (gallery photo or ready-made character; sent over the network at 96×96); if you picked a gallery photo, that photo is sent to the players in the room,</li>
 <li>your game statistics (wins/losses),</li>
-<li>your game moves, your stake, the amount of gold you can wager and your daily wager limits,</li>
+<li>your game moves, your stake, the amount of gold you can wager and your daily wager limits (the gold you can wager and your remaining daily wager allowances),</li>
 <li>a random player ID (the install ID; it is not a device ID, advertising ID or phone number). It is used for wager limits, blocking and the host's kick feature; when you host a Wi-Fi room it is also announced to devices on the same network in the local network discovery record,</li>
-<li>preset quick-chat phrases and emojis that you pick from a list; only the phrase number is sent over the network and each device shows the text from the app's own list (there is no free-text or voice chat).</li>
+<li>for the daily wager limits, the install IDs of opponents against whom you have reached the daily win limit that day (the "wager-limit list"; your "Blocked players" list in Settings is not sent this way),</li>
+<li>preset quick-chat phrases and emojis that you pick from a list; only the phrase number (preset message ID) is sent over the network and each device shows the text from the app's own list (there is no free-text or voice chat).</li>
 </ul>
-<p>When a Wi-Fi room is created, the host's player name (in the form "Card Infinity – &lt;player name&gt;") is announced to devices on the same network through local network discovery. These connections are not encrypted; they only run between devices on the local network or within Bluetooth range. The data stays on the devices of the players in the room and is not sent to the developer (unless you send a report email; see below).</p>
+<p>When a Wi-Fi room is created, the room's name (the host's player name, in the form "Card Infinity – &lt;player name&gt;") and <strong>the host's install ID</strong> are announced to devices on the same network through local network discovery. <strong>These connections and local network announcements are not encrypted;</strong> they only run between devices on the local network or within Bluetooth range. The data stays on the devices of the players in the room and is not sent to the developer (unless you send a report email; see below).</p>
 <h3>Name filter</h3>
 <p>Player names and room names are checked for inappropriate words by a filter that runs <strong>entirely on your device</strong>. An inappropriate name of your own is not accepted; inappropriate names received from other players are replaced on your device with a name such as "Player 1". No data leaves the device for this check.</p>
 <h3>Blocking, muting and kicking</h3>
@@ -210,6 +237,7 @@ footer{margin-top:2.5rem;color:var(--muted);font-size:.9rem;text-align:center}
 <li>your own email address that you send the email from (and any information your email provider adds to the email).</li>
 </ul>
 <p><strong>Purpose:</strong> reviewing reports, moderation and enforcing the community rules and policies. <strong>Retention:</strong> this information is kept for at most 90 days under normal conditions and then deleted; if a review is ongoing or a legal obligation applies, it may be kept for as long as necessary. Reporting does not automatically block a player, and blocking does not require a report.</p>
+<p><strong>Deletion of data in report emails:</strong> You can request deletion of the data in a report email you sent (the reported player's name, your own email address, the message text and any attached profile photo) by writing to <a href="mailto:mlunasoftware@gmail.com">mlunasoftware@gmail.com</a>, without waiting for the 90-day period to end. If a review is ongoing or a legal obligation applies, the relevant data may be kept for as long as necessary.</p>
 <p>Depending on your Android version, this feature may request these permissions: nearby Wi-Fi devices, Bluetooth (connect, scan, advertise) and, on Android 11 and earlier, the location permission to find Bluetooth devices. <strong>The location permission is not used to determine your location, for ads or for tracking</strong>. The app itself does not read or store location data (for Google AdMob's approximate location derived from the IP address, see section 3).</p>
 <h2>7. Permissions</h2>
 <div class="tablewrap"><table><thead><tr><th>Permission</th><th>Purpose</th></tr></thead><tbody><tr><td>Internet, network state</td><td>AdMob ads, UMP consent, Google Play purchases; local Wi-Fi connection</td></tr><tr><td>Wi-Fi state, Wi-Fi multicast</td><td>Finding rooms on the local network</td></tr><tr><td>Nearby Wi-Fi devices</td><td>Local Wi-Fi rooms (not used for location)</td></tr><tr><td>Bluetooth (connect, scan, advertise)</td><td>Bluetooth rooms</td></tr><tr><td>Location (Android 11 and earlier only)</td><td>Required by the system to find Bluetooth devices on older Android versions; location is not determined</td></tr><tr><td>Advertising ID, AdServices</td><td>AdMob ads</td></tr><tr><td>Google Play Billing</td><td>In-app purchases</td></tr><tr><td>Vibrate</td><td>In-game vibration feedback</td></tr></tbody></table></div>
@@ -224,13 +252,13 @@ footer{margin-top:2.5rem;color:var(--muted);font-size:.9rem;text-align:center}
 <ul>
 <li>Game data on the device stays there until you uninstall the app or clear the app's data via <strong>Settings &gt; Apps &gt; Card Infinity &gt; Storage &gt; Clear data</strong>. This deletes all local data (name, profile picture, balances, settings). The in-app "Reset statistics" option deletes statistics only.</li>
 <li>The blocked-players list stays on your device; you can remove entries under Settings &gt; Blocked players or delete it entirely by clearing the app data. Report emails are kept for at most 90 days under normal conditions and then deleted; if a review is ongoing or a legal obligation applies, they may be kept for as long as necessary.</li>
-<li>Ad and purchase data processed by Google is subject to Google's retention periods. Your purchase history is kept in your Google account.</li>
+<li>Ad and purchase data processed by Google is subject to Google's own policies and retention periods. The developer cannot access this data and cannot guarantee its deletion. You can manage this data through Google's own tools; for example, you can reset or delete the advertising ID in your device settings and use the privacy and data controls of your Google account. Your purchase history is kept in your Google account.</li>
 </ul>
 <h2>10. Your rights (GDPR and KVKK)</h2>
 <p>Under the EU General Data Protection Regulation (GDPR) and the Turkish Personal Data Protection Law No. 6698 (KVKK), you have the right to learn whether your personal data is processed, to request information about it, to request its correction or deletion, to object to processing and to withdraw your consent.</p>
-<p>Because the developer does not keep the game's local data on its own server, you can delete this data yourself on your device. You can manage ad choices under Settings &gt; Privacy options or in your device's advertising ID settings. For data processed by Google, you can use Google's privacy tools. You can contact us at the address below. For complaints under KVKK, you may apply to the Turkish Personal Data Protection Authority.</p>
+<p>Because the developer does not keep the game's local data on its own server, you can delete this data yourself on your device. You can manage ad choices under Settings &gt; Privacy options or in your device's advertising ID settings. For data processed by Google, you can use Google's privacy tools (such as the advertising ID settings and your Google account controls); the developer cannot guarantee the deletion of data held by Google. You can request deletion of the data in report emails you sent at <a href="mailto:mlunasoftware@gmail.com">mlunasoftware@gmail.com</a>. You can contact us at the address below. For complaints under KVKK, you may apply to the Turkish Personal Data Protection Authority.</p>
 <h2>11. Children</h2>
-<p>Card Infinity is designed for users aged 13 and over and is not directed at children. The app does not knowingly collect personal data from children. If you believe a child has sent us personal data, please contact us.</p>
+<p>Card Infinity is designed for users aged <strong>18 and over</strong>. The app is not directed at children or at users under 18, and it is not tagged for child-directed treatment in ads. The app does not knowingly collect personal data from children or from users under 18. If you believe a user under 18 has sent us personal data, please contact us.</p>
 <h2>12. Changes to this policy</h2>
 <p>We may update this policy from time to time. The current version will be published on this page with a new effective date.</p>
 <h2>13. Contact</h2>
