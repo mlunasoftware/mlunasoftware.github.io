@@ -42,21 +42,23 @@ footer{margin-top:2.5rem;color:var(--muted);font-size:.9rem;text-align:center}
 <h2>1. Kısaca</h2>
 <ul>
 <li>Hesap oluşturmanız gerekmez; e-posta, telefon numarası veya gerçek adınız istenmez.</li>
-<li>Oyuncu adınız, profil resminiz, altın/çip bakiyeleriniz, istatistikleriniz ve ayarlarınız <strong>yalnızca cihazınızda</strong> saklanır.</li>
+<li>Oyuncu adınız, profil resminiz, altın/çip bakiyeleriniz, istatistikleriniz ve ayarlarınız <strong>cihazınızda</strong> saklanır; arkadaş modunda bazı bilgiler diğer oyuncularla paylaşılır ve bildirim e-postası gönderirseniz ilgili bilgiler geliştiriciye ulaşır (6. bölüm).</li>
 <li>Geliştiricinin kendi analiz veya çökme raporlama aracı (ör. Firebase) yoktur.</li>
 <li>Reklamlar Google AdMob ile gösterilir. Reklamları Google Play üzerinden kaldırabilirsiniz (ödüllü reklamlar isteğe bağlı olarak açık kalır).</li>
 <li>Uygulama içi satın almalar Google Play Faturalandırma ile yapılır. Kart bilgilerinizi geliştirici görmez.</li>
 <li>Arkadaşlarla Oyna, yalnızca aynı Wi-Fi ağında veya Bluetooth ile, cihazdan cihaza çalışır; internet sunucusu kullanılmaz.</li>
+<li>Arkadaşlarla Oyna'da serbest yazılı veya sesli sohbet yoktur. Oyuncuları engelleyebilir ve bildirebilirsiniz; bildirim kendi e-posta uygulamanızda hazırlanır ve yalnızca siz Gönder'e basarsanız geliştiriciye ulaşır (6. bölüm).</li>
 </ul>
 <h2>2. Cihazınızda saklanan veriler</h2>
-<p>Aşağıdaki veriler cihazınızdaki uygulama deposunda (Android <code>SharedPreferences</code>, dosya adı <code>iskambil</code>) tutulur ve geliştiriciye gönderilmez:</p>
+<p>Aşağıdaki veriler cihazınızdaki uygulama deposunda (Android <code>SharedPreferences</code>) tutulur ve 6. bölümde açıklanan bildirim istisnası dışında geliştiriciye gönderilmez:</p>
 <ul>
 <li>Seçtiğiniz <strong>oyuncu adı</strong> (gerçek adınız olmak zorunda değildir),</li>
 <li>İsteğe bağlı <strong>profil resmi</strong>: galeriden sistem fotoğraf seçiciyle seçtiğiniz bir fotoğraf (depolama izni istenmez) veya hazır bir karakter,</li>
 <li><strong>Altın ve çip bakiyeleri</strong>, kazanılan/satın alınan cüzdan ayrımı, bahis kayıtları,</li>
 <li>Oyun <strong>istatistikleri</strong> (galibiyet/kaybetme sayıları), yarım kalan tek kişilik oyun kaydı,</li>
 <li><strong>Ayarlar</strong>: dil, ses, müzik, titreşim, kart boyutu, tema, masa ve kart sırtı seçimleri, oyun kuralları,</li>
-<li>Günlük giriş, ödüllü reklam ve reklam sıklığı sayaçları, kurulum kimliği (uygulamanın cihaz üzerinde oluşturduğu rastgele bir numara; bahis sınırları için kullanılır),</li>
+<li>Günlük giriş, ödüllü reklam ve reklam sıklığı sayaçları, kurulum kimliği (uygulamanın cihaz üzerinde oluşturduğu rastgele bir numara; bahis sınırları için ve Arkadaşlarla Oyna'da anonim oyuncu kimliği olarak kullanılır),</li>
+<li>Engellediğiniz oyuncuların listesi (rastgele oyuncu kimliği ve engellediğiniz andaki oyuncu adı), "Diğer oyuncuların fotoğraflarını gizle" ayarı ve topluluk kurallarını kabul ettiğiniz bilgisi,</li>
 <li>Arkadaşlarla Oyna'da en son bağlandığınız yerel IP adresi,</li>
 <li>Satın alma durumu (Reklamları Kaldır hakkı ve işlenmiş satın alma jetonları).</li>
 </ul>
@@ -68,6 +70,7 @@ footer{margin-top:2.5rem;color:var(--muted);font-size:.9rem;text-align:center}
 <li>Google'ın iş ortağı sitelerinde ve uygulamalarında verileri nasıl kullandığı: https://policies.google.com/technologies/partner-sites</li>
 <li>Google Gizlilik Politikası: https://policies.google.com/privacy</li>
 </ul>
+<p>Google AdMob, reklam göstermek ve sahteciliği önlemek için IP adresinden türetilen <strong>yaklaşık konumu</strong> toplayabilir. Uygulamanın kendisi GPS kullanmaz ve konumunuzu okumaz; bkz. Bölüm 6.</p>
 <p>Uygulama, reklam içeriği derecesini "T" (genç) ile sınırlar ve çocuklara yönelik işlem için işaretlenmemiştir.</p>
 <h2>4. Reklam rızası (GDPR / UMP)</h2>
 <p>Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre gibi bölgelerde, reklam isteği yapılmadan önce Google <strong>Kullanıcı Mesajlaşma Platformu (UMP)</strong> ile rıza formu gösterilir. Tercihinizi istediğiniz zaman <strong>Ayarlar &gt; Gizlilik &gt; Gizlilik seçenekleri</strong> ile değiştirebilirsiniz. Rıza tercihi Google'ın UMP bileşeni tarafından cihazda saklanır.</p>
@@ -87,22 +90,38 @@ footer{margin-top:2.5rem;color:var(--muted);font-size:.9rem;text-align:center}
 <li>profil resminiz (galeri fotoğrafı veya hazır karakter); galeri fotoğrafı seçtiyseniz bu fotoğraf odadaki oyunculara gönderilir,</li>
 <li>oyun istatistikleriniz (galibiyet/kaybetme sayıları),</li>
 <li>oyun hamleleriniz, bahis miktarınız ve bahse girebileceğiniz altın miktarı ile günlük bahis sınırlarınız,</li>
-<li>bahis sınırları için kullanılan rastgele kurulum kimliği,</li>
-<li>listeden seçtiğiniz hazır hızlı sohbet ifadeleri ve emojiler (serbest metin sohbeti yoktur).</li>
+<li>rastgele oyuncu kimliği (kurulum kimliği; cihaz kimliği, reklam kimliği veya telefon numarası değildir). Bahis sınırları, engelleme ve oda sahibinin odadan atma özelliği için kullanılır; Wi-Fi odası kurduğunuzda yerel ağ keşfi kaydıyla aynı ağdaki cihazlara da duyurulur,</li>
+<li>listeden seçtiğiniz hazır hızlı sohbet ifadeleri ve emojiler; ağ üzerinden yalnızca ifadenin numarası gönderilir ve metin her cihazda uygulamanın kendi listesinden gösterilir (serbest metin veya sesli sohbet yoktur).</li>
 </ul>
-<p>Wi-Fi odası kurulduğunda, oda kuranın oyuncu adı ("Card Infinity – &lt;oyuncu adı&gt;" biçiminde) aynı ağdaki cihazlara yerel ağ keşfiyle duyurulur. Bu bağlantılar şifrelenmez; yalnızca yerel ağ veya Bluetooth menzilindeki cihazlar arasındadır. Veriler odadaki oyuncuların cihazlarında kalır ve geliştiriciye gönderilmez.</p>
-<p>Bu özellik için Android sürümüne göre şu izinler istenebilir: yakındaki Wi-Fi cihazları, Bluetooth (bağlanma, tarama, duyurma) ve Android 11 ve öncesinde Bluetooth ile cihaz bulmak için konum izni. <strong>Konum izni konumunuzu belirlemek, reklam veya takip için kullanılmaz</strong>; uygulama konum verisi okumaz veya saklamaz.</p>
+<p>Wi-Fi odası kurulduğunda, oda kuranın oyuncu adı ("Card Infinity – &lt;oyuncu adı&gt;" biçiminde) aynı ağdaki cihazlara yerel ağ keşfiyle duyurulur. Bu bağlantılar şifrelenmez; yalnızca yerel ağ veya Bluetooth menzilindeki cihazlar arasındadır. Veriler odadaki oyuncuların cihazlarında kalır ve geliştiriciye gönderilmez (siz bir bildirim e-postası göndermedikçe; aşağıya bakın).</p>
+<h3>Ad filtresi</h3>
+<p>Oyuncu adları ve oda adları, uygunsuz kelimelere karşı <strong>tamamen cihazınızda çalışan</strong> bir filtreyle denetlenir. Uygunsuz bulunan kendi adınız kabul edilmez; diğer oyunculardan gelen uygunsuz adlar sizin cihazınızda "Oyuncu 1" gibi bir adla değiştirilir. Bu denetim için hiçbir veri cihazdan çıkmaz.</p>
+<h3>Engelleme, susturma ve odadan atma</h3>
+<p>Bir oyuncuyu engellediğinizde onun rastgele oyuncu kimliği ve o andaki oyuncu adı <strong>yalnızca cihazınızda</strong> saklanır ve geliştiriciye gönderilmez. Engellediğiniz oyuncunun mesajları ve fotoğrafı size gösterilmez, Wi-Fi odası listenizde görünmez, odasına katılamazsınız ve o da sizin odanıza katılamaz. Listeyi Ayarlar &gt; Engellenen oyuncular bölümünden yönetebilirsiniz. Oda sahibi bir oyuncuyu susturabilir veya odadan atabilir; bu bilgi yalnızca o oda açık kaldığı sürece oda sahibinin cihazında tutulur.</p>
+<h3>Oyuncu bildirme (e-posta)</h3>
+<p>Bir oyuncuyu bildirdiğinizde uygulama kendisi hiçbir şey göndermez; cihazınızdaki e-posta uygulamasında mlunasoftware@gmail.com adresine bir e-posta hazırlar. E-posta yalnızca siz e-posta uygulamanızda Gönder'e basarsanız gönderilir. Gönderirseniz geliştiriciye şu bilgiler ulaşır:</p>
+<ul>
+<li>bildirilen oyuncunun adı ve rastgele (anonim) oyuncu kimliği,</li>
+<li>seçtiğiniz bildirim sebebi (uygunsuz ad, uygunsuz profil fotoğrafı, taciz/hakaret, diğer) ve isterseniz eklediğiniz açıklama,</li>
+<li>bildirim tarihi ve uygulama sürümü,</li>
+<li>yalnızca "uygunsuz profil fotoğrafı" sebebinde ve siz açıkça açarsanız bildirilen oyuncunun profil fotoğrafı (varsayılan olarak kapalıdır; ek için cihazınızın önbelleğinde geçici bir kopya oluşturulur; bu kopya hemen silinmez, bir sonraki bildirimde veya uygulama bir sonraki açıldığında silinir),</li>
+<li>e-postayı gönderdiğiniz kendi e-posta adresiniz (ve e-posta sağlayıcınızın e-postaya eklediği bilgiler).</li>
+</ul>
+<p><strong>Amaç:</strong> bildirimleri incelemek, moderasyon ve topluluk kuralları ile politikaların uygulanması. <strong>Saklama:</strong> bu bilgiler normal koşullarda en fazla 90 gün saklanır ve ardından silinir; devam eden bir inceleme veya yasal bir yükümlülük varsa gerekli olduğu sürece saklanabilir. Bildirmek bir oyuncuyu otomatik olarak engellemez; engellemek de bildirim gerektirmez.</p>
+<p>Bu özellik için Android sürümüne göre şu izinler istenebilir: yakındaki Wi-Fi cihazları, Bluetooth (bağlanma, tarama, duyurma) ve Android 11 ve öncesinde Bluetooth ile cihaz bulmak için konum izni. <strong>Konum izni konumunuzu belirlemek, reklam veya takip için kullanılmaz</strong>. Uygulamanın kendisi konum verisi okumaz veya saklamaz (Google AdMob'un IP adresinden türetilen yaklaşık konumu için bkz. Bölüm 3).</p>
 <h2>7. İzinler</h2>
 <div class="tablewrap"><table><thead><tr><th>İzin</th><th>Amaç</th></tr></thead><tbody><tr><td>İnternet, ağ durumu</td><td>AdMob reklamları, UMP rızası, Google Play satın almaları; yerel Wi-Fi bağlantısı</td></tr><tr><td>Wi-Fi durumu, Wi-Fi multicast</td><td>Yerel ağdaki odaları bulmak</td></tr><tr><td>Yakındaki Wi-Fi cihazları</td><td>Yerel Wi-Fi odaları (konum için kullanılmaz)</td></tr><tr><td>Bluetooth (bağlanma, tarama, duyurma)</td><td>Bluetooth odaları</td></tr><tr><td>Konum (yalnızca Android 11 ve öncesi)</td><td>Eski Android sürümlerinde Bluetooth cihazlarını bulmak için sistemin istediği izin; konum belirlenmez</td></tr><tr><td>Reklam kimliği, AdServices</td><td>AdMob reklamları</td></tr><tr><td>Google Play Faturalandırma</td><td>Uygulama içi satın almalar</td></tr><tr><td>Titreşim</td><td>Oyun içi titreşim geri bildirimi</td></tr></tbody></table></div>
 <h2>8. Verilerin paylaşılması</h2>
 <ul>
 <li><strong>Google (AdMob, UMP, Google Play Faturalandırma):</strong> reklam, rıza ve satın alma işlemleri için.</li>
 <li><strong>Odadaki diğer oyuncular:</strong> yalnızca Arkadaşlarla Oyna'da, yukarıda 6. bölümde sayılan bilgiler.</li>
+<li><strong>Geliştirici (MLuna Software):</strong> yalnızca bir oyuncuyu bildirip e-postayı kendiniz gönderirseniz, 6. bölümde sayılan bildirim bilgileri ve e-posta adresiniz.</li>
 <li>Geliştirici kişisel verilerinizi satmaz ve kendi sunucusuna toplamaz.</li>
 </ul>
 <h2>9. Saklama ve silme</h2>
 <ul>
 <li>Cihazdaki oyun verileri, uygulamayı kaldırana veya <strong>Ayarlar &gt; Uygulamalar &gt; Card Infinity &gt; Depolama &gt; Verileri temizle</strong> ile uygulama verilerini silene kadar cihazınızda kalır. Bu işlem tüm yerel verileri (ad, profil resmi, bakiyeler, ayarlar) siler. Uygulama içindeki "İstatistik Sıfırlama" seçeneği yalnızca istatistikleri siler.</li>
+<li>Engellenen oyuncular listesi cihazınızda kalır; Ayarlar &gt; Engellenen oyuncular bölümünden tek tek kaldırabilir veya uygulama verilerini silerek tamamen silebilirsiniz. Bildirim e-postaları normal koşullarda en fazla 90 gün saklanır ve ardından silinir; devam eden bir inceleme veya yasal bir yükümlülük varsa gerekli olduğu sürece saklanabilir.</li>
 <li>Google tarafından işlenen reklam ve satın alma verileri Google'ın saklama sürelerine tabidir. Satın alma geçmişiniz Google hesabınızda tutulur.</li>
 </ul>
 <h2>10. Haklarınız (GDPR ve KVKK)</h2>
@@ -125,21 +144,23 @@ footer{margin-top:2.5rem;color:var(--muted);font-size:.9rem;text-align:center}
 <h2>1. Summary</h2>
 <ul>
 <li>You do not need to create an account; no email address, phone number or real name is requested.</li>
-<li>Your player name, profile picture, gold/chip balances, statistics and settings are stored <strong>only on your device</strong>.</li>
+<li>Your player name, profile picture, gold/chip balances, statistics and settings are stored <strong>on your device</strong>; some information is shared with other players in Play with Friends, and relevant information reaches the developer if you send a report email (section 6).</li>
 <li>The developer uses no analytics or crash-reporting tool of its own (such as Firebase).</li>
 <li>Ads are shown through Google AdMob. You can remove ads with a Google Play purchase (rewarded ads remain available if you choose to watch them).</li>
 <li>In-app purchases are handled by Google Play Billing. The developer never sees your card details.</li>
 <li>Play with Friends (Arkadaşlarla Oyna) works device-to-device over the same Wi-Fi network or Bluetooth only; no internet server is used.</li>
+<li>Play with Friends has no free-text or voice chat. You can block and report players; a report is prepared in your own email app and reaches the developer only if you press Send (section 6).</li>
 </ul>
 <h2>2. Data stored on your device</h2>
-<p>The following data is kept in the app's storage on your device (Android <code>SharedPreferences</code>, file <code>iskambil</code>) and is not sent to the developer:</p>
+<p>The following data is kept in the app's storage on your device (Android <code>SharedPreferences</code>) and is not sent to the developer except for reports described in section 6:</p>
 <ul>
 <li>the <strong>player name</strong> you choose (it does not have to be your real name),</li>
 <li>an optional <strong>profile picture</strong>: a photo you pick from your gallery with the system photo picker (no storage permission is requested) or a ready-made character,</li>
 <li><strong>gold and chip balances</strong>, the earned/purchased wallet split, wager records,</li>
 <li>game <strong>statistics</strong> (wins/losses), a saved single-player game in progress,</li>
 <li><strong>settings</strong>: language, sound, music, vibration, card size, theme, table and card-back choices, game rules,</li>
-<li>daily login, rewarded ad and ad frequency counters, and an install ID (a random number generated by the app on the device, used for wager limits),</li>
+<li>daily login, rewarded ad and ad frequency counters, and an install ID (a random number generated by the app on the device, used for wager limits and as an anonymous player ID in Play with Friends),</li>
+<li>the list of players you blocked (their random player ID and their name at the time of blocking), the "Hide other players' photos" setting and whether you accepted the community rules,</li>
 <li>the last local IP address you connected to in Play with Friends,</li>
 <li>purchase state (the Remove Ads entitlement and processed purchase tokens).</li>
 </ul>
@@ -151,6 +172,7 @@ footer{margin-top:2.5rem;color:var(--muted);font-size:.9rem;text-align:center}
 <li>How Google uses information from sites or apps that use its services: https://policies.google.com/technologies/partner-sites</li>
 <li>Google Privacy Policy: https://policies.google.com/privacy</li>
 </ul>
+<p>Google AdMob may collect <strong>approximate location</strong> derived from your IP address to serve ads and prevent fraud. The app itself does not use GPS or read your location; see section 6.</p>
 <p>The app limits ad content to rating "T" (Teen) and is not tagged for child-directed treatment.</p>
 <h2>4. Ad consent (GDPR / UMP)</h2>
 <p>In regions such as the European Economic Area, the United Kingdom and Switzerland, a consent form from Google's <strong>User Messaging Platform (UMP)</strong> is shown before any ad is requested. You can change your choice at any time under <strong>Settings &gt; Privacy &gt; Privacy options</strong>. Your consent choice is stored on the device by Google's UMP component.</p>
@@ -170,22 +192,38 @@ footer{margin-top:2.5rem;color:var(--muted);font-size:.9rem;text-align:center}
 <li>your profile picture (gallery photo or ready-made character); if you picked a gallery photo, that photo is sent to the players in the room,</li>
 <li>your game statistics (wins/losses),</li>
 <li>your game moves, your stake, the amount of gold you can wager and your daily wager limits,</li>
-<li>the random install ID used for wager limits,</li>
-<li>preset quick-chat phrases and emojis that you pick from a list (there is no free-text chat).</li>
+<li>a random player ID (the install ID; it is not a device ID, advertising ID or phone number). It is used for wager limits, blocking and the host's kick feature; when you host a Wi-Fi room it is also announced to devices on the same network in the local network discovery record,</li>
+<li>preset quick-chat phrases and emojis that you pick from a list; only the phrase number is sent over the network and each device shows the text from the app's own list (there is no free-text or voice chat).</li>
 </ul>
-<p>When a Wi-Fi room is created, the host's player name (in the form "Card Infinity – &lt;player name&gt;") is announced to devices on the same network through local network discovery. These connections are not encrypted; they only run between devices on the local network or within Bluetooth range. The data stays on the devices of the players in the room and is not sent to the developer.</p>
-<p>Depending on your Android version, this feature may request these permissions: nearby Wi-Fi devices, Bluetooth (connect, scan, advertise) and, on Android 11 and earlier, the location permission to find Bluetooth devices. <strong>The location permission is not used to determine your location, for ads or for tracking</strong>; the app does not read or store location data.</p>
+<p>When a Wi-Fi room is created, the host's player name (in the form "Card Infinity – &lt;player name&gt;") is announced to devices on the same network through local network discovery. These connections are not encrypted; they only run between devices on the local network or within Bluetooth range. The data stays on the devices of the players in the room and is not sent to the developer (unless you send a report email; see below).</p>
+<h3>Name filter</h3>
+<p>Player names and room names are checked for inappropriate words by a filter that runs <strong>entirely on your device</strong>. An inappropriate name of your own is not accepted; inappropriate names received from other players are replaced on your device with a name such as "Player 1". No data leaves the device for this check.</p>
+<h3>Blocking, muting and kicking</h3>
+<p>When you block a player, their random player ID and their name at that moment are stored <strong>only on your device</strong> and are not sent to the developer. You no longer see a blocked player's messages or photo, their Wi-Fi room is hidden from your list, you cannot join their room and they cannot join yours. You can manage the list under Settings &gt; Blocked players. The host can mute or kick a player; this is kept only on the host's device while that room is open.</p>
+<h3>Reporting a player (email)</h3>
+<p>When you report a player, the app itself sends nothing; it prepares an email to mlunasoftware@gmail.com in the email app on your device. The email is sent only if you press Send in your email app. If you send it, the developer receives:</p>
+<ul>
+<li>the reported player's name and random (anonymous) player ID,</li>
+<li>the reason you chose (inappropriate name, inappropriate profile photo, harassment/insult, other) and any details you add,</li>
+<li>the date of the report and the app version,</li>
+<li>only for the "inappropriate profile photo" reason and only if you explicitly switch it on, the reported player's profile photo (off by default; a temporary copy is created in your device's cache for the attachment; it is not deleted right away, it is deleted the next time you make a report or the next time the app starts),</li>
+<li>your own email address that you send the email from (and any information your email provider adds to the email).</li>
+</ul>
+<p><strong>Purpose:</strong> reviewing reports, moderation and enforcing the community rules and policies. <strong>Retention:</strong> this information is kept for at most 90 days under normal conditions and then deleted; if a review is ongoing or a legal obligation applies, it may be kept for as long as necessary. Reporting does not automatically block a player, and blocking does not require a report.</p>
+<p>Depending on your Android version, this feature may request these permissions: nearby Wi-Fi devices, Bluetooth (connect, scan, advertise) and, on Android 11 and earlier, the location permission to find Bluetooth devices. <strong>The location permission is not used to determine your location, for ads or for tracking</strong>. The app itself does not read or store location data (for Google AdMob's approximate location derived from the IP address, see section 3).</p>
 <h2>7. Permissions</h2>
 <div class="tablewrap"><table><thead><tr><th>Permission</th><th>Purpose</th></tr></thead><tbody><tr><td>Internet, network state</td><td>AdMob ads, UMP consent, Google Play purchases; local Wi-Fi connection</td></tr><tr><td>Wi-Fi state, Wi-Fi multicast</td><td>Finding rooms on the local network</td></tr><tr><td>Nearby Wi-Fi devices</td><td>Local Wi-Fi rooms (not used for location)</td></tr><tr><td>Bluetooth (connect, scan, advertise)</td><td>Bluetooth rooms</td></tr><tr><td>Location (Android 11 and earlier only)</td><td>Required by the system to find Bluetooth devices on older Android versions; location is not determined</td></tr><tr><td>Advertising ID, AdServices</td><td>AdMob ads</td></tr><tr><td>Google Play Billing</td><td>In-app purchases</td></tr><tr><td>Vibrate</td><td>In-game vibration feedback</td></tr></tbody></table></div>
 <h2>8. Sharing of data</h2>
 <ul>
 <li><strong>Google (AdMob, UMP, Google Play Billing):</strong> for ads, consent and purchases.</li>
 <li><strong>Other players in the room:</strong> only in Play with Friends, the information listed in section 6.</li>
+<li><strong>The developer (MLuna Software):</strong> only if you report a player and send the email yourself, the report information listed in section 6 and your email address.</li>
 <li>The developer does not sell your personal data and does not collect it on its own server.</li>
 </ul>
 <h2>9. Retention and deletion</h2>
 <ul>
 <li>Game data on the device stays there until you uninstall the app or clear the app's data via <strong>Settings &gt; Apps &gt; Card Infinity &gt; Storage &gt; Clear data</strong>. This deletes all local data (name, profile picture, balances, settings). The in-app "Reset statistics" option deletes statistics only.</li>
+<li>The blocked-players list stays on your device; you can remove entries under Settings &gt; Blocked players or delete it entirely by clearing the app data. Report emails are kept for at most 90 days under normal conditions and then deleted; if a review is ongoing or a legal obligation applies, they may be kept for as long as necessary.</li>
 <li>Ad and purchase data processed by Google is subject to Google's retention periods. Your purchase history is kept in your Google account.</li>
 </ul>
 <h2>10. Your rights (GDPR and KVKK)</h2>
